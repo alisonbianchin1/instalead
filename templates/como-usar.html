@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Como Usar - INSTALEAD</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>INSTALEAD</h2>
+        <button class="menu-close" id="menu-close">✕</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="/mensagens" class="nav-item">
+          <span class="nav-icon">💬</span>
+          <span class="nav-text">Mensagens</span>
+        </a>
+        <a href="/notificacoes" class="nav-item">
+          <span class="nav-icon">🔔</span>
+          <span class="nav-text">Notificações</span>
+        </a>
+        <a href="/configuracoes" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Configurações</span>
+        </a>
+        <a href="/relatorios" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span class="nav-text">Relatórios</span>
+        </a>
+        <a href="/como-usar" class="nav-item active">
+          <span class="nav-icon">❓</span>
+          <span class="nav-text">Como Usar</span>
+        </a>
+      </nav>
+    </div>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+      <div class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <h1 class="page-title">Como Usar</h1>
+        <div class="topbar-right">
+          <button class="notification-btn">🔔</button>
+          <button class="theme-btn">🌙</button>
+          <div class="user-profile">
+            <div class="user-info-text">
+              <span id="client-name" class="user-name">Carregando...</span>
+              <span id="client-email" class="user-email"
+                >email@exemplo.com</span
+              >
+            </div>
+            <div class="user-avatar">
+              <span id="user-initials">U</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content-wrapper">
+        <p class="subtitle">Guia Completo do INSTALEAD</p>
+        <div class="help-container">
+          <div class="help-section">
+            <h2>🚀 Começando</h2>
+            <p>
+              O INSTALEAD é um sistema de automação multi-tenant para Instagram
+              que permite gerenciar múltiplos clientes com respostas automáticas
+              personalizadas.
+            </p>
+          </div>
+          <div class="help-section">
+            <h3>📊 Dashboard</h3>
+            <p>
+              Visualize métricas em tempo real sobre suas mensagens, webhooks e
+              estatísticas gerais.
+            </p>
+            <ul>
+              <li>Total de mensagens enviadas e recebidas</li>
+              <li>Webhooks recebidos do Instagram</li>
+              <li>Limite diário e uso atual</li>
+              <li>Gráficos de evolução e distribuição</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h3>💬 Mensagens</h3>
+            <p>Gerencie o histórico completo de conversas do Instagram.</p>
+            <ul>
+              <li>Visualize todas as conversas em um único lugar</li>
+              <li>Busque por conversas específicas</li>
+              <li>Veja detalhes de cada mensagem</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h3>🔔 Notificações</h3>
+            <p>Acompanhe todos os eventos importantes do sistema.</p>
+            <ul>
+              <li>Novos webhooks recebidos</li>
+              <li>Limites quase atingidos</li>
+              <li>Erros ou falhas no envio</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h3>⚙️ Configurações</h3>
+            <p>Personalize o comportamento do sistema.</p>
+            <ul>
+              <li>Ative/desative respostas automáticas</li>
+              <li>Configure palavras-chave para monitorar</li>
+              <li>Ajuste limites diários</li>
+              <li>Atualize informações da conta</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h3>📈 Relatórios</h3>
+            <p>Analise o desempenho com relatórios detalhados.</p>
+            <ul>
+              <li>Gráficos de performance</li>
+              <li>Taxa de resposta</li>
+              <li>Exportação de dados</li>
+              <li>Histórico completo</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h3>🔑 API</h3>
+            <p>Integre com sua API Key:</p>
+            <code
+              >curl -H "X-API-Key: sua_chave"
+              http://localhost:5000/api/send-message</code
+            >
+          </div>
+          <div class="help-section">
+            <h3>📞 Suporte</h3>
+            <p>Precisa de ajuda? Entre em contato:</p>
+            <p><strong>Email:</strong> suporte@instalead.com</p>
+            <p>
+              <strong>Documentação:</strong> <a href="#">docs.instalead.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/static/js/common.js"></script>
+  </body>
+</html>

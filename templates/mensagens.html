@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mensagens - INSTALEAD</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>INSTALEAD</h2>
+        <button class="menu-close" id="menu-close">✕</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="/mensagens" class="nav-item active">
+          <span class="nav-icon">💬</span>
+          <span class="nav-text">Mensagens</span>
+        </a>
+        <a href="/notificacoes" class="nav-item">
+          <span class="nav-icon">🔔</span>
+          <span class="nav-text">Notificações</span>
+        </a>
+        <a href="/configuracoes" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Configurações</span>
+        </a>
+        <a href="/relatorios" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span class="nav-text">Relatórios</span>
+        </a>
+        <a href="/como-usar" class="nav-item">
+          <span class="nav-icon">❓</span>
+          <span class="nav-text">Como Usar</span>
+        </a>
+      </nav>
+    </div>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+      <div class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <h1 class="page-title">Mensagens</h1>
+        <div class="topbar-right">
+          <button class="notification-btn">🔔</button>
+          <button class="theme-btn">🌙</button>
+          <div class="user-profile">
+            <div class="user-info-text">
+              <span id="client-name" class="user-name">Carregando...</span>
+              <span id="client-email" class="user-email"
+                >email@exemplo.com</span
+              >
+            </div>
+            <div class="user-avatar">
+              <span id="user-initials">U</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content-wrapper">
+        <p class="subtitle">Histórico de Conversas Instagram</p>
+        <div class="messages-container">
+          <div class="messages-sidebar">
+            <div class="search-box">
+              <input
+                type="text"
+                placeholder="Buscar conversas..."
+                id="search-conversations"
+              />
+            </div>
+            <div class="conversations-list" id="conversations-list">
+              <div class="loading-text">Carregando conversas...</div>
+            </div>
+          </div>
+          <div class="messages-main">
+            <div class="no-conversation">
+              <div class="no-conversation-icon">💬</div>
+              <h3>Selecione uma conversa</h3>
+              <p>Escolha uma conversa na lista para visualizar as mensagens</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/mensagens.js"></script>
+  </body>
+</html>

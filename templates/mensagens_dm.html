@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mensagens (DM) - INSTALEAD</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=2" />
+  </head>
+  <body>
+    <!-- Vertical Sidebar -->
+    <div class="vertical-sidebar">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="currentColor" width="32" height="32">
+          <path
+            d="M20 5C11.7 5 5 11.7 5 20s6.7 15 15 15 15-6.7 15-15S28.3 5 20 5zm0 25c-5.5 0-10-4.5-10-10S14.5 10 20 10s10 4.5 10 10-4.5 10-10 10z"
+          />
+        </svg>
+      </div>
+
+      <nav class="sidebar-nav-vertical">
+        <a href="/dashboard" class="nav-item-vertical" title="Visão Geral">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"
+            />
+          </svg>
+          <span>Visão Geral</span>
+        </a>
+
+        <a href="/detalhamento" class="nav-item-vertical" title="Detalhamento">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"
+            />
+          </svg>
+          <span>Detalhamento</span>
+        </a>
+
+        <a
+          href="/mensagens"
+          class="nav-item-vertical active"
+          title="Mensagens (DM)"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"
+            />
+          </svg>
+          <span>Mensagens (DM)</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <h1 class="header-title">
+            <svg
+              class="meta-logo"
+              viewBox="0 0 24 24"
+              fill="#0668E1"
+              width="28"
+              height="28"
+            >
+              <path
+                d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"
+              />
+            </svg>
+            Mensagens (DM)
+          </h1>
+          <p class="header-subtitle">
+            Respostas Automáticas do Agente Instagram
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="btn-icon-header"
+            onclick="mensagensAPI.refresh()"
+            title="Atualizar dados"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path
+                d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+              />
+            </svg>
+          </button>
+
+          <select class="header-select" id="messageTypeSelect">
+            <option>Todas as Mensagens</option>
+            <option>DM Diretas</option>
+            <option>Comentários</option>
+            <option>Story Mentions</option>
+          </select>
+
+          <button
+            class="date-range-button"
+            onclick="mensagensAPI.openDatePicker()"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path
+                d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"
+              />
+            </svg>
+            <span id="dateRangeText">Últimos 7 dias</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              width="14"
+              height="14"
+              style="margin-left: 6px"
+            >
+              <path d="M7 10l5 5 5-5z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Metrics Cards -->
+      <div class="metrics-row">
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Mensagens Enviadas</span>
+          </div>
+          <div class="metric-value" id="statEnviadas">0</div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Seguidores Respondidos</span>
+          </div>
+          <div class="metric-value" id="statSeguidores">0</div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">De Anúncios</span>
+          </div>
+          <div class="metric-value" id="statAnuncios">0</div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Tráfego Orgânico</span>
+          </div>
+          <div class="metric-value" id="statOrganico">0</div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="glass-card" style="padding: 20px; margin-bottom: 24px">
+        <div
+          style="
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+          "
+        >
+          <div style="flex: 1; min-width: 200px">
+            <label
+              style="
+                display: block;
+                color: #8b93b0;
+                font-size: 13px;
+                margin-bottom: 8px;
+              "
+              >Tipo de Mensagem</label
+            >
+            <select
+              id="filterType"
+              class="header-select"
+              style="width: 100%"
+              onchange="mensagensAPI.applyFilters()"
+            >
+              <option value="">Todas</option>
+              <option value="dm">DM Direta</option>
+              <option value="comment">Comentário</option>
+              <option value="story_mention">Story Mention</option>
+            </select>
+          </div>
+
+          <div style="flex: 1; min-width: 200px">
+            <label
+              style="
+                display: block;
+                color: #8b93b0;
+                font-size: 13px;
+                margin-bottom: 8px;
+              "
+              >Status Seguidor</label
+            >
+            <select
+              id="filterFollower"
+              class="header-select"
+              style="width: 100%"
+              onchange="mensagensAPI.applyFilters()"
+            >
+              <option value="">Todos</option>
+              <option value="true">Apenas Seguidores</option>
+              <option value="false">Não Seguidores</option>
+            </select>
+          </div>
+
+          <div style="flex: 1; min-width: 200px">
+            <label
+              style="
+                display: block;
+                color: #8b93b0;
+                font-size: 13px;
+                margin-bottom: 8px;
+              "
+              >Origem</label
+            >
+            <select
+              id="filterSource"
+              class="header-select"
+              style="width: 100%"
+              onchange="mensagensAPI.applyFilters()"
+            >
+              <option value="">Todas Origens</option>
+              <option value="ad">De Anúncio</option>
+              <option value="organic">Orgânico</option>
+            </select>
+          </div>
+
+          <div>
+            <button
+              class="btn-icon-header"
+              onclick="mensagensAPI.clearFilters()"
+              style="padding: 0 16px; height: 40px"
+            >
+              Limpar Filtros
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela de Mensagens -->
+      <div class="glass-card" style="padding: 0; overflow: hidden">
+        <div
+          style="
+            padding: 24px 24px 16px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          "
+        >
+          <h3 style="margin: 0; font-size: 18px; font-weight: 600">
+            <span id="mensagemCount">0</span> Mensagens Respondidas
+          </h3>
+        </div>
+
+        <div style="overflow-x: auto">
+          <table class="modern-table" id="mensagensTable">
+            <thead>
+              <tr>
+                <th style="width: 60px">#</th>
+                <th style="min-width: 180px">Usuário</th>
+                <th style="min-width: 120px">Tipo</th>
+                <th style="min-width: 300px">Mensagem Enviada</th>
+                <th style="min-width: 100px">Seguidor</th>
+                <th style="min-width: 100px">Segue de Volta</th>
+                <th style="min-width: 180px">Origem (Anúncio)</th>
+                <th style="min-width: 100px">Status</th>
+                <th style="min-width: 160px">Data/Hora</th>
+              </tr>
+            </thead>
+            <tbody id="mensagensTableBody">
+              <tr>
+                <td
+                  colspan="9"
+                  style="text-align: center; padding: 60px; color: #8b93b0"
+                >
+                  <div style="font-size: 16px">Carregando mensagens...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Estatísticas Rápidas -->
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 20px;
+          margin-top: 24px;
+        "
+      >
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <div
+              style="
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg, #00d97e, #00d97e90);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+            </div>
+            <div>
+              <div style="color: #8b93b0; font-size: 13px; margin-bottom: 4px">
+                Mensagens Enviadas
+              </div>
+              <div style="font-size: 24px; font-weight: 600" id="statEnviadas">
+                0
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <div
+              style="
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg, #4f7cff, #4f7cff90);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                <path
+                  d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div style="color: #8b93b0; font-size: 13px; margin-bottom: 4px">
+                Seguidores Respondidos
+              </div>
+              <div
+                style="font-size: 24px; font-weight: 600"
+                id="statSeguidores"
+              >
+                0
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <div
+              style="
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg, #ff8c42, #ff8c4290);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                <path
+                  d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div style="color: #8b93b0; font-size: 13px; margin-bottom: 4px">
+                De Anúncios
+              </div>
+              <div style="font-size: 24px; font-weight: 600" id="statAnuncios">
+                0
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <div
+              style="
+                width: 48px;
+                height: 48px;
+                background: linear-gradient(135deg, #7c3aed, #7c3aed90);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg viewBox="0 0 24 24" fill="white" width="24" height="24">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div style="color: #8b93b0; font-size: 13px; margin-bottom: 4px">
+                Tráfego Orgânico
+              </div>
+              <div style="font-size: 24px; font-weight: 600" id="statOrganico">
+                0
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/mensagens.js?v=4"></script>
+  </body>
+</html>

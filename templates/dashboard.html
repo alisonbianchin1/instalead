@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>INSTALEAD - Meta Ads Dashboard</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=2" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Vertical Sidebar -->
+    <div class="vertical-sidebar">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="currentColor" width="32" height="32">
+          <path
+            d="M20 5C11.7 5 5 11.7 5 20s6.7 15 15 15 15-6.7 15-15S28.3 5 20 5zm0 25c-5.5 0-10-4.5-10-10S14.5 10 20 10s10 4.5 10 10-4.5 10-10 10z"
+          />
+        </svg>
+      </div>
+
+      <nav class="sidebar-nav-vertical">
+        <a
+          href="/dashboard"
+          class="nav-item-vertical active"
+          title="Visão Geral"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"
+            />
+          </svg>
+          <span>Visão Geral</span>
+        </a>
+
+        <a href="/detalhamento" class="nav-item-vertical" title="Detalhamento">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"
+            />
+          </svg>
+          <span>Detalhamento</span>
+        </a>
+
+        <a href="/mensagens" class="nav-item-vertical" title="Mensagens (DM)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"
+            />
+          </svg>
+          <span>Mensagens (DM)</span>
+        </a>
+
+        <a
+          href="/configuracoes"
+          class="nav-item-vertical"
+          title="Configurações"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+            />
+          </svg>
+          <span>Configurações</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <h1 class="header-title">
+            <svg
+              class="meta-logo"
+              viewBox="0 0 512 512"
+              fill="#0668E1"
+              width="28"
+              height="28"
+            >
+              <path
+                d="M504 256c0 137-111 248-248 248S8 393 8 256 119 8 256 8s248 111 248 248z"
+              />
+            </svg>
+            Meta Ads
+          </h1>
+          <p class="header-subtitle">
+            Relatório Meta Ads |
+            <span class="company-name">Nome da Empresa</span>
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="btn-icon-header"
+            onclick="dashboardAPI.copyData()"
+            title="Copiar dados"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path
+                d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V5h2v3h10V5h2v16z"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="btn-icon-header"
+            onclick="dashboardAPI.exportData()"
+            title="Exportar relatório"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+            </svg>
+          </button>
+
+          <select
+            class="header-select"
+            onchange="dashboardAPI.changeView(this.value)"
+          >
+            <option value="campanhas">Campanhas</option>
+            <option value="anuncios">Anúncios</option>
+            <option value="conjuntos">Conjuntos</option>
+          </select>
+
+          <button
+            class="date-range-button"
+            onclick="dashboardAPI.openDatePicker()"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path
+                d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"
+              />
+            </svg>
+            <span id="dateRangeText">Aug 1, 2025 - Aug 11, 2025</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Metrics Cards -->
+      <div class="metrics-row">
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Investimento</span>
+            <span class="metric-change negative">↓ 5.8%</span>
+          </div>
+          <div class="metric-value">R$ 2,075.87</div>
+          <div class="mini-chart">
+            <canvas id="sparkline1"></canvas>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Conversões</span>
+            <span class="metric-change negative">↓ 5.9%</span>
+          </div>
+          <div class="metric-value">114.4</div>
+          <div class="mini-chart">
+            <canvas id="sparkline2"></canvas>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Custo por Conversão</span>
+            <span class="metric-change positive">↑ 0.1%</span>
+          </div>
+          <div class="metric-value">R$ 1.09</div>
+          <div class="mini-chart">
+            <canvas id="sparkline3"></canvas>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">Cliques</span>
+            <span class="metric-change neutral">0.0%</span>
+          </div>
+          <div class="metric-value">1,977</div>
+          <div class="mini-chart">
+            <canvas id="sparkline4"></canvas>
+          </div>
+        </div>
+
+        <div class="metric-card glass-card">
+          <div class="metric-header">
+            <span class="metric-label">CPC Médio</span>
+            <span class="metric-change negative">↓ 5.8%</span>
+          </div>
+          <div class="metric-value">R$ 1.05</div>
+          <div class="mini-chart">
+            <canvas id="sparkline5"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-main-grid">
+        <!-- Left Column: Keywords Table -->
+        <div class="dashboard-col glass-card">
+          <h3 class="card-title">Palavras-chave</h3>
+          <div class="keywords-table">
+            <div class="table-row table-header">
+              <span>Palavra-chave</span>
+              <span>Cliques</span>
+              <span>Conversões</span>
+            </div>
+            <div class="table-row">
+              <span>marketing digital</span>
+              <span>61</span>
+              <span>57.92</span>
+            </div>
+            <div class="table-row">
+              <span>agência digital</span>
+              <span>46</span>
+              <span>46.33</span>
+            </div>
+            <div class="table-row">
+              <span>consultoria</span>
+              <span>23</span>
+              <span>24</span>
+            </div>
+            <div class="table-row">
+              <span>estratégia online</span>
+              <span>21</span>
+              <span>19.94</span>
+            </div>
+            <div class="table-row">
+              <span>social media</span>
+              <span>17</span>
+              <span>15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Column: Main Chart -->
+        <div class="dashboard-col-large glass-card">
+          <div class="chart-header-row">
+            <div class="chart-legend-inline">
+              <span class="legend-item">
+                <span class="legend-dot" style="background: #00d97e"></span>
+                Investimento
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot" style="background: #4f7cff"></span>
+                Conversões
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot" style="background: #ff8c42"></span>
+                Custo por Conversão
+              </span>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="mainChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Right Column: Donut Chart -->
+        <div class="dashboard-col glass-card">
+          <h3 class="card-title">Conversões por Gênero</h3>
+          <div class="donut-container">
+            <canvas id="genderDonut"></canvas>
+          </div>
+          <div class="donut-legend-list">
+            <div class="legend-row">
+              <span
+                class="legend-dot-square"
+                style="background: #00d97e"
+              ></span>
+              <span class="legend-label">Feminino</span>
+              <span class="legend-value">31.8%</span>
+            </div>
+            <div class="legend-row">
+              <span
+                class="legend-dot-square"
+                style="background: #4f7cff"
+              ></span>
+              <span class="legend-label">Masculino</span>
+              <span class="legend-value">51.1%</span>
+            </div>
+            <div class="legend-row">
+              <span
+                class="legend-dot-square"
+                style="background: #8b93b0"
+              ></span>
+              <span class="legend-label">Undetermined</span>
+              <span class="legend-value">17.1%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaigns Table -->
+      <div class="campaigns-section glass-card">
+        <div class="section-header-row">
+          <h3 class="card-title">Campanhas</h3>
+        </div>
+        <div class="table-wrapper">
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Campanhas</th>
+                <th>Investimento</th>
+                <th>Conversões</th>
+                <th>Custo por Con...</th>
+                <th>Taxa de Conver...</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>
+                  <span class="campaign-indicator green"></span>Campanha
+                  Principal Q4...
+                </td>
+                <td class="highlight-blue">R$ 375.87</td>
+                <td>19.0</td>
+                <td>R$ 19.78</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Remarketing Avançado</td>
+                <td class="highlight-blue">R$ 0</td>
+                <td>0</td>
+                <td>R$ 0.0</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Conversão Black Friday</td>
+                <td class="highlight-blue">R$ 58.0</td>
+                <td>0</td>
+                <td>R$ 0.0</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Teste Novo Público</td>
+                <td class="highlight-blue">R$ 58.0</td>
+                <td>0</td>
+                <td>R$ 0.0</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>
+                  <span class="campaign-indicator yellow"></span>Lançamento
+                  Produto
+                </td>
+                <td class="highlight-blue">R$ 58.0</td>
+                <td>0</td>
+                <td>R$ 0.0</td>
+                <td>0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/dashboard.js?v=2"></script>
+  </body>
+</html>
